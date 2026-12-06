@@ -41,7 +41,7 @@ flowchart LR
 ## 로드맵
 
 - [x] **M0** 프로젝트 셋업 · 모노레포 · CI
-- [ ] **M1** 보유 종목 CRUD (JPA, Flyway, Testcontainers)
+- [x] **M1** 보유 종목 CRUD (JPA, Flyway, Testcontainers)
 - [ ] **M2** 시세 연동 (업비트 → KIS, 캐시, 레이트 리밋)
 - [ ] **M3** 포트폴리오 요약 (평가금액 · 손익 · 비중) + 대시보드 화면
 - [ ] **M4** 인증 (Spring Security, 데모 계정)
@@ -54,11 +54,23 @@ flowchart LR
 
 ```bash
 cp .env.example .env          # 값 채우기
-docker compose up -d          # PostgreSQL 실행
 ./gradlew :backend:bootRun
 ```
 
+`bootRun` 시 Spring Boot가 `docker-compose.yml`의 PostgreSQL을 자동으로 띄웁니다.
 헬스 체크: http://localhost:8080/actuator/health
+
+## API
+
+| 메서드 | 경로 | 설명 |
+| --- | --- | --- |
+| `GET` | `/api/holdings` | 보유 종목 목록 |
+| `GET` | `/api/holdings/{id}` | 보유 종목 조회 |
+| `POST` | `/api/holdings` | 보유 종목 등록 (`201` + `Location`) |
+| `PUT` | `/api/holdings/{id}` | 이름 · 수량 · 평균 단가 수정 |
+| `DELETE` | `/api/holdings/{id}` | 보유 종목 삭제 (`204`) |
+
+오류는 [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) 형식(`application/problem+json`)으로 응답합니다.
 
 ## 프로젝트 구조
 
@@ -76,6 +88,7 @@ stockboard/
 | --- | --- |
 | [0001](docs/adr/0001-monorepo-and-package-by-feature.md) | 모노레포 + 기능별 패키지 구조 |
 | [0002](docs/adr/0002-market-data-through-backend.md) | 시세는 백엔드를 거쳐 포트·어댑터로 조회 |
+| [0003](docs/adr/0003-schema-by-flyway-and-real-db-tests.md) | 스키마는 Flyway, 테스트는 실제 PostgreSQL |
 
 ## 개발 방식
 
