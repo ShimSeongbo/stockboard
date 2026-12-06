@@ -1,0 +1,19 @@
+# 로컬 개발용 인프라. 실행: docker compose up -d
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: stockboard-postgres
+    env_file: .env
+    ports:
+      - "5432:5432"
+    volumes:
+      # PostgreSQL 18부터 데이터 경로가 /var/lib/postgresql 로 바뀜
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
