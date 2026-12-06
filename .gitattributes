@@ -1,0 +1,6 @@
+# 줄바꿈을 OS와 무관하게 통일 (Mac/Windows/CI 어디서든 같은 결과)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.gif binary
